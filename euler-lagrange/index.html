@@ -10,6 +10,7 @@
 <meta property="og:title" content="에너지만 알면 움직임이 보인다 — 오일러–라그랑주 방정식">
 <meta property="og:description" content="L = T − V 하나로 진자부터 굴러가는 원판 기계까지. 그리고 AI가 손실을 줄여 가는 방식과의 닮은 점.">
 <meta property="og:type" content="article">
+<meta property="og:image" content="https://adminmrobo.github.io/variational-ai/euler-lagrange/img/cover_el.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -133,6 +134,9 @@ pre{background:var(--soft);padding:12px;border-radius:10px;font-size:13.5px;line
 .kg span.k{background:var(--teal2);border-color:var(--teal);font-weight:700}
 .rel{font-size:15px}.rel li{margin:4px 0}
 footer{margin-top:88px;padding:28px 0 40px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.fig{margin:20px 0}.fig img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:var(--soft)}
+.fig figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.cover{margin:0 0 28px}.cover img{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:18px;border:1px solid var(--line);background:var(--soft)}
 .katex{font-size:1.06em}
 .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
 </style>
@@ -145,6 +149,7 @@ footer{margin-top:88px;padding:28px 0 40px;border-top:1px solid var(--line);font
 <a href="#duel">대결</a><a href="#sum">정리</a><a href="#kg">지식 색인</a></div></nav>
 
 <header class="hero">
+<div class="w"><figure class="cover"><img src="img/cover_el.webp" width="1600" height="900" alt="용수철에 매달린 그릇 안에 원판과 보라색 질점이 있는 기계를 연구실 식구 아홉 명이 둘러싸고, 박사가 원판을 가리키며 설명하는 표지 그림. 초파리는 돋보기로 원판을 들여다보고, 하루는 기록판을 들고, 모아는 차를 나르고, 시아·주판봇·X1·X2·X3이 지켜본다." fetchpriority="high"></figure></div>
 <div class="w g">
 <div>
 <div class="kick">초파리 연구실 · 인공지능을 위한 수학</div>
@@ -212,6 +217,7 @@ footer{margin-top:88px;padding:28px 0 40px;border-top:1px solid var(--line);font
 <section id="s1">
 <span class="tag">단계 1</span><span class="tag">일상: 그네</span>
 <h2>에너지 두 개: 움직임의 에너지 T와 위치의 에너지 V</h2>
+<figure class="fig"><img src="img/s1_swing.webp" width="1200" height="800" alt="그네를 탄 모아가 가장 높은 곳에 있을 때 초록 병(움직임 에너지)은 거의 비고 주황 병(위치 에너지)은 가득 찬 모습을 하루와 박사가 바라본다. 말풍선 속 작은 병 두 개는 바닥을 지날 때 반대로 초록이 가득 찬 모습이다." loading="lazy" decoding="async"><figcaption>그네가 가장 높은 곳에 있을 때: 초록 병(T)은 비고 주황 병(V)은 가득. 말풍선은 바닥을 지날 때의 모습입니다.</figcaption></figure>
 <div class="dlg" id="d1a"></div>
 <div class="two">
 <div class="box why"><h3>왜 이 방법을 쓰나</h3>
@@ -262,6 +268,7 @@ footer{margin-top:88px;padding:28px 0 40px;border-top:1px solid var(--line);font
 <section id="s2">
 <span class="tag">단계 2</span><span class="tag">방법: 변분 원리 δS = 0</span>
 <h2>경로마다 점수 매기기: L = T − V와 작용 S</h2>
+<figure class="fig"><img src="img/s2_paths.webp" width="1200" height="800" alt="X1이 던진 공을 시아가 받는다. 점선 후보 경로 여러 개 가운데 하나만 밝은 청록으로 빛나고, 주황 점선 경로 하나는 바닥에 부딪혀 불꽃이 튄다. 박사는 위쪽을 가리키고 주판봇은 눈을 반짝인다." loading="lazy" decoding="async"><figcaption>길은 많지만 실제 길은 빛나는 하나. 주황 점선은 바닥으로 떨어지는 엉뚱한 길입니다.</figcaption></figure>
 <div class="dlg" id="d2a"></div>
 <p>앞 단계에서 "합계는 일정하다"까지는 알았습니다. 이제 질문을 바꿉니다. 공을 위로 던져 1초 뒤에 손으로 받는다고 해 봅시다. 공이 지날 수 있는 길은 무수히 많습니다. 자연은 그중 어떤 길을 고를까요?</p>
 <div class="two">
@@ -315,6 +322,7 @@ footer{margin-top:88px;padding:28px 0 40px;border-top:1px solid var(--line);font
 <section id="s3">
 <span class="tag">단계 3</span><span class="tag">방법: 미분과 부분적분</span>
 <h2>점수가 멈추는 조건을 한 줄로: 오일러–라그랑주 방정식</h2>
+<figure class="fig"><img src="img/s3_spring.webp" width="1200" height="800" alt="용수철 시험대에 매단 추가 위아래로 흔들리고, 초파리가 회중시계로 주기를 재며 의심스러운 눈빛을 보낸다. X2가 시험대의 손잡이를 돌려 용수철을 조절하고 하루는 기록판에 적는다." loading="lazy" decoding="async"><figcaption>방정식으로 계산한 주기와 실제로 잰 주기를 비교하는 실험.</figcaption></figure>
 <div class="dlg" id="d3a"></div>
 <p>첨부 그림의 왼쪽 위에는 이 방정식이 나오는 과정이 세 줄로 적혀 있습니다. 말로 먼저 풀면 이렇습니다.</p>
 <ol class="sol">
@@ -376,6 +384,7 @@ footer{margin-top:88px;padding:28px 0 40px;border-top:1px solid var(--line);font
 <section id="s4">
 <span class="tag">단계 4</span><span class="tag">설정: 좌표 2개, 굴림 조건 1개</span>
 <h2>그림 속 기계: 원판 · 용수철 · 질점</h2>
+<figure class="fig"><img src="img/s4_machine.webp" width="1200" height="800" alt="박사가 청록 실과 보라 실 두 가닥을 쥐고 있다. 청록 실은 그릇을 매단 A 지점에, 보라 실은 원판 중심에 이어져 있다. 시아는 조작대에서 레버 두 개를 잡고 있고, 고양이 귀 후드를 쓴 X3가 뒤에서 지켜본다." loading="lazy" decoding="async"><figcaption>실 두 가닥(그릇 높이 x, 원판 각도 φ)만 잡으면 기계 전체가 따라 움직입니다.</figcaption></figure>
 <div class="dlg" id="d4a"></div>
 <p>첨부 그림의 기계는 이렇습니다. 천장에 용수철(단단함 k)이 매달려 있고, 그 끝 A에 반지름 R의 그릇이 붙어 있습니다. 그릇 안에서 질량 M, 반지름 r인 원판이 미끄러지지 않고 구릅니다. 원판 가장자리에는 작은 질점 m이 붙어 함께 돕니다.</p>
 <div class="two">
@@ -440,6 +449,7 @@ footer{margin-top:88px;padding:28px 0 40px;border-top:1px solid var(--line);font
 <section id="s5">
 <span class="tag">단계 5</span><span class="tag">방법: 경사하강법 · 모멘텀 · 해밀토니안 신경망</span>
 <h2>AI와 만나는 곳: 언덕을 내려가는 공</h2>
+<figure class="fig"><img src="img/s5_valley.webp" width="1200" height="800" alt="좁은 골짜기 모양의 지형 모형 위에서 주황 공은 골짜기 벽 사이를 지그재그로 오가고, 썰매를 탄 초록 공은 바닥을 따라 보라색 목표점으로 미끄러져 간다. 오른쪽 위에서는 주판봇이 너무 세게 쏜 주황 공이 골짜기 밖으로 날아가고, 주판봇은 식은땀을 흘린다. 모아는 응원하고 하루는 생각에 잠기며 X1이 지켜본다." loading="lazy" decoding="async"><figcaption>손실 지형 위의 두 공: 지그재그로 가는 경사하강법(주황)과 관성으로 미끄러지는 모멘텀(초록).</figcaption></figure>
 <div class="dlg" id="d5a"></div>
 <p>AI 모델은 손실(틀린 정도)을 줄이는 쪽으로 가중치를 조금씩 고칩니다. 이 과정을 시간이 흐르는 움직임으로 보면, 지금까지 배운 역학이 그대로 쓰입니다. 세 가지 연결이 있습니다.</p>
 <div class="two">
@@ -503,6 +513,7 @@ footer{margin-top:88px;padding:28px 0 40px;border-top:1px solid var(--line);font
 <!-- ===================== 대결 ===================== -->
 <section id="duel">
 <h2>대결: 힘으로 풀기 vs 에너지로 풀기</h2>
+<figure class="fig"><img src="img/duel_el.webp" width="1200" height="800" alt="왼쪽에서는 초파리와 당황한 주판봇이 빨강·파랑 화살표 더미에 둘러싸인 원판 모형을 보고 있고, 오른쪽에서는 하루가 초록·주황 병 두 개를 들고 박사가 미소 짓는다. 가운데 뒤에서 시아가 손을 들어 심판을 보고, 모아와 X2·X3이 관중으로 응원한다." loading="lazy" decoding="async"><figcaption>화살표 더미(힘) 대 병 두 개(에너지). 심판은 시아입니다.</figcaption></figure>
 <div class="dlg" id="dDuel"></div>
 <p>첨부 그림의 기계를 두 방법으로 풀 때 해야 할 일을 비교했습니다.</p>
 <div class="score">
@@ -524,6 +535,7 @@ footer{margin-top:88px;padding:28px 0 40px;border-top:1px solid var(--line);font
 <div class="box"><b>단계 3–4</b><p>"멈춘다"는 조건이 오일러–라그랑주 방정식입니다. 좌표마다 식 하나, 모르는 힘은 없음. 굴러가는 원판 기계도 식 두 개로 정리되고, 답은 컴퓨터가 수치로 냅니다.</p></div>
 <div class="box"><b>단계 5</b><p>경사하강법은 끈적한 언덕 내려가기, 모멘텀은 마찰 있는 공 굴리기(EL 방정식에서 나옴), 해밀토니안 신경망은 에너지를 배워 오래 예측해도 안정적인 AI입니다.</p></div>
 </div>
+<figure class="fig"><img src="img/outro_el.webp" width="1200" height="800" alt="수업을 마친 연구실 식구 아홉 명이 작은 기계를 둘러싸고 쉰다. 박사는 팔짱을 끼고 뿌듯해하고, 하루는 주먹을 들고 웃으며, 초파리는 계기판을 가리키며 엄지를 든다. 주판봇은 식은땀을 흘리며 부스러기가 떨어지는 갈색 공을 들고 있고, 모아는 차를 따르며 시아는 미소 짓고 X1·X2·X3은 손을 흔든다." loading="lazy" decoding="async"><figcaption>오늘의 마무리. 주판봇 손의 공은 땅속에 보낼 뻔했던 그 공입니다.</figcaption></figure>
 <div class="dlg" id="dOut"></div>
 </section>
 
